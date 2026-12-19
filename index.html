@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The London Doodle | Bodhi's Official Hub</title>
+    <meta name="description" content="Follow Bodhi the Labradoodle through London, UK trails, and outdoor adventures. Coming in early 2027!">
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --accent: #1E3A2F;
+            --accent-light: #EBF2EE;
+            --gold: #C5A059;
+            --border: #E8E4DD;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px 20px; }
+        .container { width: 100%; max-width: 480px; text-align: center; }
+        
+        /* Avatar Image */
+        .avatar-wrapper { 
+            width: 116px; 
+            height: 116px; 
+            border-radius: 50%; 
+            margin: 0 auto 18px; 
+            background: linear-gradient(135deg, var(--accent), var(--gold)); 
+            padding: 3px; 
+            box-shadow: var(--shadow); 
+        }
+        .avatar { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            display: block; 
+            background-color: var(--border);
+        }
+
+        h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; color: var(--text-primary); }
+        .subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5; }
+        
+        /* Milestone Banner */
+        .badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            background-color: var(--accent-light); 
+            color: var(--accent); 
+            padding: 9px 18px; 
+            border-radius: 20px; 
+            font-size: 13px; 
+            font-weight: 600; 
+            margin-bottom: 26px; 
+            border: 1px solid rgba(30, 58, 47, 0.15); 
+        }
+
+        .links-container { display: flex; flex-direction: column; gap: 14px; }
+        .btn { display: flex; align-items: center; justify-content: space-between; background-color: var(--card-bg); color: var(--text-primary); text-decoration: none; padding: 16px 20px; border-radius: 14px; font-size: 15px; font-weight: 600; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); }
+        .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 28px rgba(30, 58, 47, 0.1); }
+        .btn-left { display: flex; align-items: center; gap: 12px; }
+        .btn-icon { font-size: 20px; }
+        .arrow { font-size: 16px; color: var(--text-secondary); transition: var(--transition); }
+        .btn:hover .arrow { transform: translateX(3px); color: var(--accent); }
+        footer { margin-top: 36px; font-size: 12px; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Avatar -->
+        <div class="avatar-wrapper">
+            <img 
+                src="avatar.jpg" 
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80';" 
+                alt="The London Doodle" 
+                class="avatar"
+            >
+        </div>
+
+        <h1>The London Doodle</h1>
+        <p class="subtitle">Bodhi • London adventures, trail runs & city life.<br>A Scottish soul in the English capital.</p>
+
+        <!-- Updated Milestone Badge -->
+        <div class="badge">
+            <span>✨</span> Coming in early 2027! • Arriving Jan 19
+        </div>
+
+        <!-- Links -->
+        <div class="links-container">
+            <a href="https://instagram.com/thelondondoodle_" target="_blank" rel="noopener" class="btn">
+                <div class="btn-left"><span class="btn-icon">📸</span><span>Instagram (@thelondondoodle_)</span></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="https://youtube.com/@TheLondonDoodle" target="_blank" rel="noopener" class="btn">
+                <div class="btn-left"><span class="btn-icon">🎥</span><span>YouTube (@TheLondonDoodle)</span></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="https://tiktok.com/@TheLondonDoodle" target="_blank" rel="noopener" class="btn">
+                <div class="btn-left"><span class="btn-icon">📱</span><span>TikTok (@TheLondonDoodle)</span></div>
+                <span class="arrow">→</span>
+            </a>
+            <a href="mailto:thelondondoodle@gmail.com" class="btn">
+                <div class="btn-left"><span class="btn-icon">✉️</span><span>Contact / Enquiries</span></div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+        <footer>&copy; 2027 The London Doodle • London, UK</footer>
+    </div>
+</body>
+</html>
