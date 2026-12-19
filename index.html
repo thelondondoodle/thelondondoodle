@@ -3,113 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The London Doodle | Bodhi's Official Hub</title>
-    <meta name="description" content="Follow Bodhi the Labradoodle through London, UK trails, and outdoor adventures. Coming in early 2027!">
+    <title>The London Doodle | Bodhi</title>
+    <meta name="description" content="Bodhi: a Scottish soul in the English capital. Coming in early 2027!">
     <style>
         :root {
             --bg-color: #FAF8F5;
             --card-bg: #FFFFFF;
             --text-primary: #1A1A1A;
             --text-secondary: #666666;
-            --accent: #1E3A2F;
+            --accent: #1E3A2F; /* Deep British Racing Green */
             --accent-light: #EBF2EE;
             --gold: #C5A059;
             --border: #E8E4DD;
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
             --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-primary); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px 20px; }
-        .container { width: 100%; max-width: 480px; text-align: center; }
-        
-        /* Avatar Image */
-        .avatar-wrapper { 
-            width: 116px; 
-            height: 116px; 
-            border-radius: 50%; 
-            margin: 0 auto 18px; 
-            background: linear-gradient(135deg, var(--accent), var(--gold)); 
-            padding: 3px; 
-            box-shadow: var(--shadow); 
-        }
-        .avatar { 
-            width: 100%; 
-            height: 100%; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            display: block; 
-            background-color: var(--border);
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; color: var(--text-primary); }
-        .subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5; }
-        
-        /* Milestone Banner */
-        .badge { 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            background-color: var(--accent-light); 
-            color: var(--accent); 
-            padding: 9px 18px; 
-            border-radius: 20px; 
-            font-size: 13px; 
-            font-weight: 600; 
-            margin-bottom: 26px; 
-            border: 1px solid rgba(30, 58, 47, 0.15); 
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
         }
 
-        .links-container { display: flex; flex-direction: column; gap: 14px; }
-        .btn { display: flex; align-items: center; justify-content: space-between; background-color: var(--card-bg); color: var(--text-primary); text-decoration: none; padding: 16px 20px; border-radius: 14px; font-size: 15px; font-weight: 600; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); }
-        .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 28px rgba(30, 58, 47, 0.1); }
-        .btn-left { display: flex; align-items: center; gap: 12px; }
-        .btn-icon { font-size: 20px; }
-        .arrow { font-size: 16px; color: var(--text-secondary); transition: var(--transition); }
-        .btn:hover .arrow { transform: translateX(3px); color: var(--accent); }
-        footer { margin-top: 36px; font-size: 12px; color: var(--text-secondary); }
+        .container {
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+
+        /* Avatar Container */
+        .avatar-wrapper {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            padding: 3px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background-color: var(--card-bg);
+        }
+
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1E3A2F, #2A4D3E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: var(--gold);
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* Teaser Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 28px;
+            border: 1px solid rgba(30, 58, 47, 0.12);
+            letter-spacing: 0.2px;
+        }
+
+        /* Social Link Buttons */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px rgba(30, 58, 47, 0.08);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .platform-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--text-primary);
+        }
+
+        .arrow {
+            font-size: 16px;
+            color: #999999;
+            transition: var(--transition);
+        }
+
+        .btn:hover .arrow {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Profile Avatar -->
+        <!-- Bodhi Profile Avatar -->
         <div class="avatar-wrapper">
             <img 
-                src="avatar.jpg" 
-                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80';" 
-                alt="The London Doodle" 
+                src="Bodhi.png" 
+                alt="Bodhi - The London Doodle" 
                 class="avatar"
+                onerror="this.style.display='none'; document.getElementById('fallback').style.display='flex';"
             >
+            <div id="fallback" class="avatar-fallback" style="display:none;">🐾</div>
         </div>
 
+        <!-- Headline & Subtitle -->
         <h1>The London Doodle</h1>
-        <p class="subtitle">Bodhi • London adventures, trail runs & city life.<br>A Scottish soul in the English capital.</p>
+        <p class="subtitle">Bodhi: a Scottish soul in the English capital</p>
 
-        <!-- Updated Milestone Badge -->
+        <!-- Teaser Badge -->
         <div class="badge">
-            <span>✨</span> Coming in early 2027! • Arriving Jan 19
+            <span>✨</span> Coming in early 2027!
         </div>
 
-        <!-- Links -->
+        <!-- Social Platform Buttons -->
         <div class="links-container">
+            <!-- Instagram -->
             <a href="https://instagram.com/thelondondoodle_" target="_blank" rel="noopener" class="btn">
-                <div class="btn-left"><span class="btn-icon">📸</span><span>Instagram (@thelondondoodle_)</span></div>
+                <div class="btn-left">
+                    <span class="platform-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </span>
+                    <span>Instagram</span>
+                </div>
                 <span class="arrow">→</span>
             </a>
+
+            <!-- YouTube -->
             <a href="https://youtube.com/@TheLondonDoodle" target="_blank" rel="noopener" class="btn">
-                <div class="btn-left"><span class="btn-icon">🎥</span><span>YouTube (@TheLondonDoodle)</span></div>
+                <div class="btn-left">
+                    <span class="platform-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </span>
+                    <span>YouTube</span>
+                </div>
                 <span class="arrow">→</span>
             </a>
+
+            <!-- TikTok -->
             <a href="https://tiktok.com/@TheLondonDoodle" target="_blank" rel="noopener" class="btn">
-                <div class="btn-left"><span class="btn-icon">📱</span><span>TikTok (@TheLondonDoodle)</span></div>
+                <div class="btn-left">
+                    <span class="platform-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.48 6.3 6.3 0 0 0 1.86-4.48v-6.9a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.86-.19z"/>
+                        </svg>
+                    </span>
+                    <span>TikTok</span>
+                </div>
                 <span class="arrow">→</span>
             </a>
+
+            <!-- Contact -->
             <a href="mailto:thelondondoodle@gmail.com" class="btn">
-                <div class="btn-left"><span class="btn-icon">✉️</span><span>Contact / Enquiries</span></div>
+                <div class="btn-left">
+                    <span class="platform-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </span>
+                    <span>Contact / Enquiries</span>
+                </div>
                 <span class="arrow">→</span>
             </a>
         </div>
 
-        <footer>&copy; 2027 The London Doodle • London, UK</footer>
+        <footer>
+            &copy; 2027 The London Doodle • London, UK
+        </footer>
     </div>
 </body>
 </html>
